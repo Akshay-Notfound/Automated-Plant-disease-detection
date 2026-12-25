@@ -7,10 +7,10 @@
 
 <!-- Badges -->
 <p>
+  <a href="https://automated-plant-disease-detection-92s5694n92viqimcm3zu85.streamlit.app/"><img src="https://img.shields.io/badge/LIVE_DEMO-Streamlit_Cloud-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live Streamlit App"/></a>
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
   <img src="https://img.shields.io/badge/PyTorch-2.x-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch"/>
   <img src="https://img.shields.io/badge/EfficientNet--B0-96.26%25_Acc-10B981?style=for-the-badge" alt="Accuracy"/>
-  <img src="https://img.shields.io/badge/Streamlit-Web_App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit"/>
   <img src="https://img.shields.io/badge/Grad--CAM-Explainable_AI-7C3AED?style=for-the-badge" alt="Grad-CAM"/>
   <img src="https://img.shields.io/badge/Dataset-PlantVillage_54K-0284C7?style=for-the-badge" alt="PlantVillage"/>
 </p>
@@ -18,11 +18,12 @@
 <h3>Real-time plant disease diagnosis across <strong>38 classes &amp; 14 crops</strong> with <strong>Grad-CAM lesion localization</strong> and actionable agronomic guidance.</h3>
 
 <p>
-  <a href="#-live-grad-cam-demo"><strong>Live Demo Output</strong></a> •
+  <a href="https://automated-plant-disease-detection-92s5694n92viqimcm3zu85.streamlit.app/"><strong>🚀 Try Live App</strong></a> •
+  <a href="#-live-grad-cam-demo"><strong>Grad-CAM Demo</strong></a> •
   <a href="#-model-benchmarks"><strong>Benchmarks</strong></a> •
   <a href="#-visual-outputs--analysis"><strong>Charts &amp; Visuals</strong></a> •
+  <a href="#-interactive-project-structure"><strong>Architecture</strong></a> •
   <a href="#-quick-start"><strong>Quick Start</strong></a> •
-  <a href="#-cloud-deployment"><strong>Deploy</strong></a> •
   <a href="docs/Plant_Disease_Detection_Report.pdf"><strong>PDF Report</strong></a> •
   <a href="Plant_Disease_Detection.ipynb"><strong>Jupyter Notebook</strong></a>
 </p>
@@ -264,8 +265,9 @@ python -m src.build_readme_assets                                    # Rebuild a
 
 ## ☁️ Cloud Deployment
 
-- **Streamlit Community Cloud:** Push this repo → visit [share.streamlit.io](https://share.streamlit.io/) → select `app.py` → click **Deploy**.
-- **Hugging Face Spaces / Render / Railway:** Use `streamlit run app.py --server.port $PORT --server.address 0.0.0.0`.
+- **🚀 Live Deployed App (Streamlit Community Cloud):** **[https://automated-plant-disease-detection-92s5694n92viqimcm3zu85.streamlit.app/](https://automated-plant-disease-detection-92s5694n92viqimcm3zu85.streamlit.app/)**
+- **Deploy Your Own Copy:** Fork/push this repo → visit [share.streamlit.io](https://share.streamlit.io/) → select `app.py` → click **Deploy**.
+- **Alternatives:** Hugging Face Spaces / Render / Railway using `streamlit run app.py --server.port $PORT --server.address 0.0.0.0`.
 - Raw/processed datasets are excluded via `.gitignore`, while standalone deployment weights (`models/best_model.pt`) and visual deliverables are included directly.
 
 ---

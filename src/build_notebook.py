@@ -40,7 +40,8 @@ def build_notebook() -> Path:
 **Dataset:** PlantVillage (`54,305` labeled RGB leaf images across `38` classes and `14` crop species)  
 **Models Compared:** Custom 4-Block Baseline CNN (scratch) vs. **MobileNetV2** & **EfficientNet-B0** (transfer learning)  
 **Explainability:** Grad-CAM lesion attention heatmaps  
-**Deployment:** Interactive Streamlit Web App (`app.py`) with standalone PyTorch checkpoints (`models/best_model.pt`)
+**Deployment:** Interactive Streamlit Web App (`app.py`) with standalone PyTorch checkpoints (`models/best_model.pt`)  
+**🚀 Live Deployed App:** [https://automated-plant-disease-detection-92s5694n92viqimcm3zu85.streamlit.app/](https://automated-plant-disease-detection-92s5694n92viqimcm3zu85.streamlit.app/)
 
 ---
 
@@ -315,7 +316,10 @@ The interactive web application is implemented in **`app.py`** using **Streamlit
 streamlit run app.py
 ```
 
-### Cloud Deployment (Streamlit Community Cloud)
+### Live Cloud Deployment (Streamlit Community Cloud)
+**🚀 Live App URL:** [https://automated-plant-disease-detection-92s5694n92viqimcm3zu85.streamlit.app/](https://automated-plant-disease-detection-92s5694n92viqimcm3zu85.streamlit.app/)
+
+To deploy your own copy:
 1. Push repository (excluding `data/` via `.gitignore`) to GitHub.
 2. Connect repo on [Streamlit Community Cloud](https://share.streamlit.io/).
 3. Set main file path to `app.py` and Python version to `3.11+` (`requirements.txt` included).
