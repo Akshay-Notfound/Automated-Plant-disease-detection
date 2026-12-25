@@ -1,0 +1,84 @@
+<svg width="1180" height="175" viewBox="0 0 1180 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .cardTitle { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 15px; font-weight: 700; fill: #f8fafc; }
+      .cardSub { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 12px; fill: #cbd5e1; }
+      .stepNum { font-family: 'Consolas', monospace; font-size: 11px; font-weight: 700; fill: #34d399; }
+    </style>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="dotGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1180" height="175" rx="16" fill="#0b1120" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Connectors -->
+  <line x1="205" y1="88" x2="255" y2="88" stroke="#334155" stroke-width="3" stroke-dasharray="6 4"/>
+  <line x1="440" y1="88" x2="490" y2="88" stroke="#334155" stroke-width="3" stroke-dasharray="6 4"/>
+  <line x1="675" y1="88" x2="725" y2="88" stroke="#334155" stroke-width="3" stroke-dasharray="6 4"/>
+  <line x1="910" y1="88" x2="960" y2="88" stroke="#334155" stroke-width="3" stroke-dasharray="6 4"/>
+
+  <!-- Traveling glowing signal dots -->
+  <circle r="5" cy="88" fill="#34d399" filter="url(#dotGlow)">
+    <animate attributeName="cx" values="205;255" dur="1.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="5" cy="88" fill="#38bdf8" filter="url(#dotGlow)">
+    <animate attributeName="cx" values="440;490" dur="1.4s" begin="0.35s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="5" cy="88" fill="#a78bfa" filter="url(#dotGlow)">
+    <animate attributeName="cx" values="675;725" dur="1.4s" begin="0.7s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="5" cy="88" fill="#fb923c" filter="url(#dotGlow)">
+    <animate attributeName="cx" values="910;960" dur="1.4s" begin="1.05s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Step 1 -->
+  <g transform="translate(20, 28)">
+    <rect width="185" height="120" rx="14" fill="url(#cardBg)" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.5"/>
+    <text x="16" y="28" class="stepNum">STEP 01</text>
+    <text x="16" y="58" class="cardTitle">Leaf Image Input</text>
+    <text x="16" y="80" class="cardSub">JPG / PNG upload or</text>
+    <text x="16" y="98" class="cardSub">12 built-in demo leaves</text>
+  </g>
+
+  <!-- Step 2 -->
+  <g transform="translate(255, 28)">
+    <rect width="185" height="120" rx="14" fill="url(#cardBg)" stroke="#0ea5e9" stroke-opacity="0.6" stroke-width="1.5"/>
+    <text x="16" y="28" class="stepNum" style="fill:#38bdf8">STEP 02</text>
+    <text x="16" y="58" class="cardTitle">Preprocessing</text>
+    <text x="16" y="80" class="cardSub">Resize 224x224, scale,</text>
+    <text x="16" y="98" class="cardSub">ImageNet norm &amp; aug</text>
+  </g>
+
+  <!-- Step 3 -->
+  <g transform="translate(490, 28)">
+    <rect width="185" height="120" rx="14" fill="url(#cardBg)" stroke="#8b5cf6" stroke-opacity="0.7" stroke-width="1.8"/>
+    <text x="16" y="28" class="stepNum" style="fill:#c4b5fd">STEP 03</text>
+    <text x="16" y="58" class="cardTitle">EfficientNet-B0</text>
+    <text x="16" y="80" class="cardSub">Transfer learning (38 cls)</text>
+    <text x="16" y="98" class="cardSub">96.26% acc • 15.76 MB</text>
+  </g>
+
+  <!-- Step 4 -->
+  <g transform="translate(725, 28)">
+    <rect width="185" height="120" rx="14" fill="url(#cardBg)" stroke="#f97316" stroke-opacity="0.6" stroke-width="1.5"/>
+    <text x="16" y="28" class="stepNum" style="fill:#fdba74">STEP 04</text>
+    <text x="16" y="58" class="cardTitle">Grad-CAM XAI</text>
+    <text x="16" y="80" class="cardSub">Real-time attention map</text>
+    <text x="16" y="98" class="cardSub">highlighting lesions</text>
+  </g>
+
+  <!-- Step 5 -->
+  <g transform="translate(960, 28)">
+    <rect width="198" height="120" rx="14" fill="url(#cardBg)" stroke="#22c55e" stroke-opacity="0.7" stroke-width="1.5"/>
+    <text x="16" y="28" class="stepNum" style="fill:#86efac">STEP 05</text>
+    <text x="16" y="58" class="cardTitle">Actionable Advice</text>
+    <text x="16" y="80" class="cardSub">Severity, pathogen &amp;</text>
+    <text x="16" y="98" class="cardSub">treatment for all 38 cls</text>
+  </g>
+</svg>

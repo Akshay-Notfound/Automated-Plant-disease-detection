@@ -1,0 +1,57 @@
+<svg width="1180" height="150" viewBox="0 0 1180 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .lbl { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 12px; font-weight: 700; fill: #94a3b8; letter-spacing: 0.9px; }
+      .val { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 34px; font-weight: 800; fill: #f8fafc; }
+      .note { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 12px; fill: #cbd5e1; }
+    </style>
+  </defs>
+
+  <!-- Card 1 -->
+  <g transform="translate(0, 8)">
+    <rect width="278" height="134" rx="16" fill="#0f172a" stroke="#10b981" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="22" y="34" class="lbl">HELD-OUT ACCURACY</text>
+    <text x="22" y="78" class="val" style="fill:#34d399">96.26%</text>
+    <text x="22" y="100" class="note">+36.7 pp vs. Scratch CNN</text>
+    <rect x="22" y="112" width="234" height="8" rx="4" fill="#1e293b"/>
+    <rect x="22" y="112" width="0" height="8" rx="4" fill="#10b981">
+      <animate attributeName="width" from="0" to="225" dur="1.3s" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- Card 2 -->
+  <g transform="translate(300, 8)">
+    <rect width="278" height="134" rx="16" fill="#0f172a" stroke="#0ea5e9" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="22" y="34" class="lbl">MACRO F1-SCORE</text>
+    <text x="22" y="78" class="val" style="fill:#38bdf8">96.22%</text>
+    <text x="22" y="100" class="note">Balanced across all 38 classes</text>
+    <rect x="22" y="112" width="234" height="8" rx="4" fill="#1e293b"/>
+    <rect x="22" y="112" width="0" height="8" rx="4" fill="#0ea5e9">
+      <animate attributeName="width" from="0" to="225" dur="1.3s" begin="0.15s" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- Card 3 -->
+  <g transform="translate(600, 8)">
+    <rect width="278" height="134" rx="16" fill="#0f172a" stroke="#8b5cf6" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="22" y="34" class="lbl">PLANTVILLAGE DATASET</text>
+    <text x="22" y="78" class="val" style="fill:#c4b5fd">54,305</text>
+    <text x="22" y="100" class="note">14 crops • 38 classes • 2,945 test</text>
+    <rect x="22" y="112" width="234" height="8" rx="4" fill="#1e293b"/>
+    <rect x="22" y="112" width="0" height="8" rx="4" fill="#8b5cf6">
+      <animate attributeName="width" from="0" to="234" dur="1.3s" begin="0.3s" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- Card 4 -->
+  <g transform="translate(900, 8)">
+    <rect width="278" height="134" rx="16" fill="#0f172a" stroke="#f97316" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="22" y="34" class="lbl">CPU LATENCY / SIZE</text>
+    <text x="22" y="78" class="val" style="fill:#fb923c">79.2 ms</text>
+    <text x="22" y="100" class="note">Compact 15.76 MB checkpoint</text>
+    <rect x="22" y="112" width="234" height="8" rx="4" fill="#1e293b"/>
+    <rect x="22" y="112" width="0" height="8" rx="4" fill="#f97316">
+      <animate attributeName="width" from="0" to="204" dur="1.3s" begin="0.45s" fill="freeze"/>
+    </rect>
+  </g>
+</svg>

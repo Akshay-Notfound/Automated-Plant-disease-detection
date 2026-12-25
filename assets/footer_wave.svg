@@ -1,0 +1,24 @@
+<svg width="1200" height="110" viewBox="0 0 1200 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="waveGrad" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#052e2b"/>
+      <stop offset="50%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#waveGrad)" fill-opacity="0.45">
+    <animate attributeName="d" dur="8s" repeatCount="indefinite"
+      values="M0,45 C300,95 600,5 900,55 C1050,80 1150,40 1200,45 L1200,110 L0,110 Z;
+              M0,60 C320,10 640,90 940,35 C1080,12 1150,65 1200,55 L1200,110 L0,110 Z;
+              M0,45 C300,95 600,5 900,55 C1050,80 1150,40 1200,45 L1200,110 L0,110 Z"/>
+  </path>
+  <path fill="url(#waveGrad)" fill-opacity="0.92">
+    <animate attributeName="d" dur="6s" repeatCount="indefinite"
+      values="M0,62 C260,25 580,98 880,48 C1040,22 1140,68 1200,62 L1200,110 L0,110 Z;
+              M0,50 C280,92 600,22 900,72 C1060,96 1140,42 1200,50 L1200,110 L0,110 Z;
+              M0,62 C260,25 580,98 880,48 C1040,22 1140,68 1200,62 L1200,110 L0,110 Z"/>
+  </path>
+  <text x="600" y="92" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600" fill="#ecfdf5">
+    LeafGuard AI  •  Built with PyTorch, EfficientNet-B0, Grad-CAM &amp; Streamlit
+  </text>
+</svg>

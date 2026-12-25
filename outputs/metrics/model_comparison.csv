@@ -1,0 +1,4 @@
+arch,model,image_size,accuracy,precision_macro,recall_macro,f1_macro,precision_weighted,recall_weighted,f1_weighted,params_millions,model_size_mb,latency_ms_median,checkpoint_file
+baseline_cnn,Baseline CNN (Scratch),128,0.5956,0.6079,0.6044,0.57,0.6154,0.5956,0.5719,0.46,1.79,17.8,baseline_cnn.pt
+mobilenetv2,MobileNetV2 (Transfer),224,0.946,0.9461,0.9452,0.945,0.9469,0.946,0.9458,2.27,8.9,68.0,mobilenetv2.pt
+efficientnet_b0,EfficientNet-B0 (Transfer),224,0.9626,0.9628,0.9621,0.9622,0.9631,0.9626,0.9626,4.06,15.76,79.2,efficientnet_b0.pt
