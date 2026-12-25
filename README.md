@@ -129,44 +129,104 @@ Evaluated on the **exact same `2,945` unseen held-out test images across all `38
 
 ---
 
-## 🗂️ Project Structure
+## 🗂️ Interactive Project Structure
 
-```text
-Automated-Plant-disease-detection/
-├── app.py                              # Interactive Streamlit web application
-├── Plant_Disease_Detection.ipynb       # Executed Jupyter notebook (24 cells, 8 embedded charts)
-├── requirements.txt                    # Python dependencies
-├── assets/                             # Animated SVGs & Grad-CAM transition GIF for README
-│   ├── hero_banner.svg
-│   ├── pipeline.svg
-│   ├── kpi_cards.svg
-│   ├── gradcam_transition.gif
-│   └── footer_wave.svg
-├── src/
-│   ├── config.py                       # Paths, constants, 38 class labels
-│   ├── recommendations.py              # Agronomic advice for all 38 classes
-│   ├── data_prep.py                    # Download, EDA, stratified split & augmentation visuals
-│   ├── models.py                       # Baseline CNN, MobileNetV2, EfficientNet-B0, ResNet50
-│   ├── train.py                        # CPU-optimized two-stage training + feature caching
-│   ├── evaluate.py                     # Metrics, latency, confusion matrix & Grad-CAM showcase
-│   ├── gradcam.py                      # Reusable Grad-CAM visualization engine
-│   ├── generate_report.py              # Styled PDF report builder
-│   ├── build_notebook.py               # Programmatic Jupyter notebook generator
-│   └── build_readme_assets.py          # Animated SVG & GIF asset generator
-├── models/
-│   ├── best_model.pt                   # Standalone champion model (EfficientNet-B0, 15.76 MB)
-│   ├── efficientnet_b0.pt              # EfficientNet-B0 checkpoint
-│   ├── mobilenetv2.pt                  # MobileNetV2 checkpoint
-│   ├── baseline_cnn.pt                 # Baseline CNN checkpoint
-│   └── model_metadata.json             # Deployment metadata & benchmark summary
-├── outputs/
-│   ├── figures/                        # All 8 generated PNG charts & visual deliverables
-│   ├── metrics/                        # CSV & JSON reports (classification report, benchmarks)
-│   └── sample_images/                  # 12 held-out demo leaves for instant app testing
-└── docs/
-    ├── PROJECT_REPORT.md               # Detailed Markdown technical report
-    └── Plant_Disease_Detection_Report.pdf
+<div align="center">
+  <img src="assets/project_structure.svg" alt="Interactive Animated Project Architecture & Directory Map" width="100%"/>
+</div>
+
+### 🔗 Module Dependency Flow
+
+```mermaid
+flowchart LR
+    D["PlantVillage Dataset<br/>(54,305 images)"] --> P["src/data_prep.py<br/>EDA &amp; Augmentation"]
+    P --> T["src/train.py<br/>Two-Stage Training"]
+    M["src/models.py<br/>CNN • MobileNetV2 • EfficientNet"] --> T
+    T --> W["models/best_model.pt<br/>EfficientNet-B0 (15.76 MB)"]
+    W --> E["src/evaluate.py<br/>Metrics &amp; Charts"]
+    W --> G["src/gradcam.py<br/>Attention Heatmaps"]
+    R["src/recommendations.py<br/>38-Class Advice"] --> A["app.py<br/>Streamlit Cloud App"]
+    G --> A
+    W --> A
+    E --> DOC["docs/ Report + .ipynb"]
 ```
+
+### 📂 Click Any Folder to Explore Files
+
+<details>
+<summary><strong>📱 Entry Points &amp; Configuration</strong> — <code>app.py</code>, <code>Plant_Disease_Detection.ipynb</code>, <code>requirements.txt</code></summary>
+<br/>
+
+| File | Purpose | Size |
+| :--- | :--- | :---: |
+| [`app.py`](app.py) | Interactive Streamlit web app (upload, demo leaves, Grad-CAM slider, model switcher) | `16 KB` |
+| [`Plant_Disease_Detection.ipynb`](Plant_Disease_Detection.ipynb) | Executed Jupyter notebook (`24` cells, `8` embedded PNG charts, live inference demo) | `11.85 MB` |
+| [`requirements.txt`](requirements.txt) | Python packages for training, evaluation, and cloud deployment | `1 KB` |
+| [`.gitignore`](.gitignore) | Excludes raw/processed `data/` shards & caches while keeping models & outputs | `1 KB` |
+
+</details>
+
+<details>
+<summary><strong>⚙️ <code>src/</code></strong> — 10 Modular Python Scripts (Data, Training, Grad-CAM, Reporting)</summary>
+<br/>
+
+| Module | Role in Pipeline |
+| :--- | :--- |
+| [`src/config.py`](src/config.py) | Central paths, image constants (`224×224`), and all `38` PlantVillage class labels |
+| [`src/data_prep.py`](src/data_prep.py) | Downloads Parquet shards, runs full 54K EDA, extracts stratified splits & augmentation visuals |
+| [`src/models.py`](src/models.py) | Builds `BaselineCNN`, `MobileNetV2`, `EfficientNet-B0`, and `ResNet50` + Grad-CAM layer hooks |
+| [`src/train.py`](src/train.py) | CPU-optimized 2-stage training with cached features & BN-frozen fine-tuning |
+| [`src/evaluate.py`](src/evaluate.py) | Evaluates on `2,945` unseen test images, benchmarks latency, saves `best_model.pt` & charts |
+| [`src/gradcam.py`](src/gradcam.py) | Reusable PyTorch Grad-CAM heatmap + overlay blending engine |
+| [`src/recommendations.py`](src/recommendations.py) | Structured severity, pathogen, action & prevention guidance for all `38` classes |
+| [`src/generate_report.py`](src/generate_report.py) | Generates styled multi-page PDF project report |
+| [`src/build_notebook.py`](src/build_notebook.py) | Programmatically builds `Plant_Disease_Detection.ipynb` |
+| [`src/build_readme_assets.py`](src/build_readme_assets.py) | Generates animated SVG banners, pipeline, KPI cards & Grad-CAM cross-fade GIF |
+
+</details>
+
+<details>
+<summary><strong>🧠 <code>models/</code></strong> — Standalone Saved PyTorch Checkpoints (<code>42.2 MB</code>)</summary>
+<br/>
+
+| Artifact | Architecture | Test Accuracy | Size |
+| :--- | :--- | :---: | :---: |
+| [`models/best_model.pt`](models/best_model.pt) | **EfficientNet-B0 (Champion ★)** | **`96.26%`** | `15.76 MB` |
+| [`models/efficientnet_b0.pt`](models/efficientnet_b0.pt) | EfficientNet-B0 (Transfer) | `96.26%` | `15.76 MB` |
+| [`models/mobilenetv2.pt`](models/mobilenetv2.pt) | MobileNetV2 (Transfer) | `94.60%` | `8.90 MB` |
+| [`models/baseline_cnn.pt`](models/baseline_cnn.pt) | Baseline CNN (Scratch) | `59.56%` | `1.79 MB` |
+| [`models/model_metadata.json`](models/model_metadata.json) | Deployment config, class list & benchmark metrics | — | `3 KB` |
+
+</details>
+
+<details>
+<summary><strong>📊 <code>outputs/</code></strong> — 8 Figures, 6 Metrics Files &amp; 12 Demo Leaf Samples</summary>
+<br/>
+
+| Subfolder | Contents |
+| :--- | :--- |
+| [`outputs/figures/`](outputs/figures/) | `dataset_distribution.png`, `sample_leaves_grid.png`, `augmentation_preview.png`, `training_curves.png`, `model_comparison.png`, `confusion_matrix.png`, `per_class_f1.png`, `gradcam_showcase.png` |
+| [`outputs/metrics/`](outputs/metrics/) | `model_comparison.csv`, `classification_report.csv`, `classification_report.json`, `evaluation_summary.json`, `dataset_stats.json`, `training_history.json` |
+| [`outputs/sample_images/`](outputs/sample_images/) | `12` held-out PlantVillage JPG leaves used by the Streamlit demo selector |
+
+</details>
+
+<details>
+<summary><strong>🎨 <code>assets/</code> &amp; 📄 <code>docs/</code></strong> — Animated README Media &amp; Project Reports</summary>
+<br/>
+
+| File | Description |
+| :--- | :--- |
+| [`assets/hero_banner.svg`](assets/hero_banner.svg) | Animated gradient banner & leaf scanner reticle |
+| [`assets/kpi_cards.svg`](assets/kpi_cards.svg) | Animated KPI progress cards |
+| [`assets/gradcam_transition.gif`](assets/gradcam_transition.gif) | 35-frame real Grad-CAM cross-fade GIF (`1.63 MB`) |
+| [`assets/pipeline.svg`](assets/pipeline.svg) | Animated 5-stage inference flow |
+| [`assets/project_structure.svg`](assets/project_structure.svg) | Animated visual directory map above |
+| [`assets/footer_wave.svg`](assets/footer_wave.svg) | Animated emerald/teal footer wave |
+| [`docs/Plant_Disease_Detection_Report.pdf`](docs/Plant_Disease_Detection_Report.pdf) | Complete styled PDF deliverable (`8.0 MB`) |
+| [`docs/PROJECT_REPORT.md`](docs/PROJECT_REPORT.md) | Markdown technical report with full results & timeline |
+
+</details>
 
 ---
 

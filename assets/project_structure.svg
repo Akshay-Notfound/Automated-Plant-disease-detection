@@ -1,0 +1,171 @@
+<svg width="1180" height="520" viewBox="0 0 1180 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="rootGrad" x1="0" y1="0" x2="1180" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#065f46"/>
+      <stop offset="50%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="panelBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111c33"/>
+    </linearGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .rootTitle { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 19px; font-weight: 800; fill: #ecfdf5; }
+      .rootSub { font-family: 'Consolas', monospace; font-size: 12px; fill: #a7f3d0; }
+      .hdr { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 14.5px; font-weight: 800; fill: #f8fafc; }
+      .badge { font-family: 'Consolas', monospace; font-size: 10.5px; font-weight: 700; }
+      .file { font-family: 'Consolas', 'Courier New', monospace; font-size: 11.4px; fill: #cbd5e1; }
+      .note { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 11px; fill: #94a3b8; }
+      .sectionLbl { font-family: 'Consolas', monospace; font-size: 11px; fill: #64748b; letter-spacing: 0.8px; }
+    </style>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect width="1180" height="520" rx="20" fill="#090f1d" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Subtle Dot Grid -->
+  <g fill="#334155" fill-opacity="0.32">
+    <circle cx="40" cy="40" r="1.2"/><circle cx="120" cy="40" r="1.2"/><circle cx="1060" cy="40" r="1.2"/><circle cx="1140" cy="40" r="1.2"/>
+    <circle cx="40" cy="480" r="1.2"/><circle cx="120" cy="480" r="1.2"/><circle cx="1060" cy="480" r="1.2"/><circle cx="1140" cy="480" r="1.2"/>
+  </g>
+
+  <!-- Root Repository Node -->
+  <g transform="translate(310, 22)">
+    <rect width="560" height="68" rx="16" fill="url(#rootGrad)" stroke="#6ee7b7" stroke-opacity="0.6" stroke-width="1.5"/>
+    <circle cx="30" cy="34" r="6" fill="#4ade80">
+      <animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="50" y="30" class="rootTitle">Automated-Plant-disease-detection/</text>
+    <text x="50" y="51" class="rootSub">55 files  •  6 modules  •  Python 3.11+ / PyTorch / Streamlit</text>
+  </g>
+
+  <!-- Animated Connector Trunk from Root to Row 1 -->
+  <path d="M590 90 L590 118" stroke="#334155" stroke-width="2.5"/>
+  <path d="M202 118 L978 118" stroke="#334155" stroke-width="2.5"/>
+  <path d="M202 118 L202 138" stroke="#334155" stroke-width="2.5"/>
+  <path d="M590 118 L590 138" stroke="#334155" stroke-width="2.5"/>
+  <path d="M978 118 L978 138" stroke="#334155" stroke-width="2.5"/>
+
+  <!-- Glowing Pulses along Row 1 Branches -->
+  <circle r="4" fill="#34d399" filter="url(#glow)">
+    <animateMotion dur="2.6s" repeatCount="indefinite" path="M590 90 L590 118 L202 118 L202 138"/>
+  </circle>
+  <circle r="4" fill="#38bdf8" filter="url(#glow)">
+    <animateMotion dur="2.0s" repeatCount="indefinite" path="M590 90 L590 138"/>
+  </circle>
+  <circle r="4" fill="#c084fc" filter="url(#glow)">
+    <animateMotion dur="2.6s" begin="0.4s" repeatCount="indefinite" path="M590 90 L590 118 L978 118 L978 138"/>
+  </circle>
+
+  <!-- Animated Vertical Connectors Row 1 -> Row 2 -->
+  <path d="M202 308 L202 332" stroke="#334155" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M590 308 L590 332" stroke="#334155" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M978 308 L978 332" stroke="#334155" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle r="3.5" cx="202" fill="#fb923c" filter="url(#glow)">
+    <animate attributeName="cy" values="308;332" dur="1.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" cx="590" fill="#2dd4bf" filter="url(#glow)">
+    <animate attributeName="cy" values="308;332" dur="1.4s" begin="0.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" cx="978" fill="#facc15" filter="url(#glow)">
+    <animate attributeName="cy" values="308;332" dur="1.4s" begin="0.8s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- ================= ROW 1 ================= -->
+
+  <!-- Card 1: Entry Points -->
+  <g transform="translate(26, 138)">
+    <rect width="352" height="170" rx="15" fill="url(#panelBg)" stroke="#10b981" stroke-opacity="0.65" stroke-width="1.6"/>
+    <rect x="0" y="0" width="352" height="6" rx="3" fill="#10b981"/>
+    <text x="18" y="34" class="hdr">Entry Points &amp; Config</text>
+    <rect x="276" y="18" width="58" height="20" rx="10" fill="#064e3b"/>
+    <text x="305" y="32" text-anchor="middle" class="badge" fill="#6ee7b7">ROOT</text>
+    <line x1="18" y1="46" x2="334" y2="46" stroke="#1e293b"/>
+    <text x="18" y="70" class="file">app.py                 <tspan fill="#34d399">Streamlit UI</tspan></text>
+    <text x="18" y="92" class="file">Plant_Disease_Det.ipynb <tspan fill="#38bdf8">11.85 MB</tspan></text>
+    <text x="18" y="114" class="file">README.md              <tspan fill="#94a3b8">Animated docs</tspan></text>
+    <text x="18" y="136" class="file">requirements.txt       <tspan fill="#94a3b8">Dependencies</tspan></text>
+    <text x="18" y="156" class="note">Executed notebook: 24 cells • 8 embedded PNGs</text>
+  </g>
+
+  <!-- Card 2: src/ -->
+  <g transform="translate(414, 138)">
+    <rect width="352" height="170" rx="15" fill="url(#panelBg)" stroke="#0ea5e9" stroke-opacity="0.65" stroke-width="1.6"/>
+    <rect x="0" y="0" width="352" height="6" rx="3" fill="#0ea5e9"/>
+    <text x="18" y="34" class="hdr">src/  — Core Pipeline</text>
+    <rect x="262" y="18" width="72" height="20" rx="10" fill="#0c4a6e"/>
+    <text x="298" y="32" text-anchor="middle" class="badge" fill="#7dd3fc">10 FILES</text>
+    <line x1="18" y1="46" x2="334" y2="46" stroke="#1e293b"/>
+    <text x="18" y="70" class="file">data_prep.py       train.py</text>
+    <text x="18" y="92" class="file">models.py          evaluate.py</text>
+    <text x="18" y="114" class="file">gradcam.py         config.py</text>
+    <text x="18" y="136" class="file">recommendations.py generate_report.py</text>
+    <text x="18" y="156" class="note">+ build_notebook.py • build_readme_assets.py</text>
+  </g>
+
+  <!-- Card 3: models/ -->
+  <g transform="translate(802, 138)">
+    <rect width="352" height="170" rx="15" fill="url(#panelBg)" stroke="#a855f7" stroke-opacity="0.65" stroke-width="1.6"/>
+    <rect x="0" y="0" width="352" height="6" rx="3" fill="#a855f7"/>
+    <text x="18" y="34" class="hdr">models/  — Checkpoints</text>
+    <rect x="264" y="18" width="70" height="20" rx="10" fill="#3b0764"/>
+    <text x="299" y="32" text-anchor="middle" class="badge" fill="#d8b4fe">42.2 MB</text>
+    <line x1="18" y1="46" x2="334" y2="46" stroke="#1e293b"/>
+    <text x="18" y="70" class="file">best_model.pt      <tspan fill="#c084fc">15.76 MB ★</tspan></text>
+    <text x="18" y="92" class="file">efficientnet_b0.pt <tspan fill="#34d399">96.26% acc</tspan></text>
+    <text x="18" y="114" class="file">mobilenetv2.pt     <tspan fill="#38bdf8">94.60% acc</tspan></text>
+    <text x="18" y="136" class="file">baseline_cnn.pt    <tspan fill="#94a3b8">59.56% acc</tspan></text>
+    <text x="18" y="156" class="note">model_metadata.json — labels &amp; latency specs</text>
+  </g>
+
+  <!-- ================= ROW 2 ================= -->
+
+  <!-- Card 4: outputs/ -->
+  <g transform="translate(26, 332)">
+    <rect width="352" height="156" rx="15" fill="url(#panelBg)" stroke="#f97316" stroke-opacity="0.65" stroke-width="1.6"/>
+    <rect x="0" y="0" width="352" height="6" rx="3" fill="#f97316"/>
+    <text x="18" y="34" class="hdr">outputs/  — Results &amp; Data</text>
+    <rect x="262" y="18" width="72" height="20" rx="10" fill="#431407"/>
+    <text x="298" y="32" text-anchor="middle" class="badge" fill="#fdba74">26 FILES</text>
+    <line x1="18" y1="46" x2="334" y2="46" stroke="#1e293b"/>
+    <text x="18" y="72" class="file">figures/        <tspan fill="#fdba74">8 high-res PNGs</tspan></text>
+    <text x="18" y="96" class="file">metrics/        <tspan fill="#cbd5e1">6 CSV / JSON files</tspan></text>
+    <text x="18" y="120" class="file">sample_images/  <tspan fill="#cbd5e1">12 demo test leaves</tspan></text>
+    <text x="18" y="142" class="note">Confusion matrix, Grad-CAM, F1 &amp; EDA charts</text>
+  </g>
+
+  <!-- Card 5: assets/ -->
+  <g transform="translate(414, 332)">
+    <rect width="352" height="156" rx="15" fill="url(#panelBg)" stroke="#14b8a6" stroke-opacity="0.65" stroke-width="1.6"/>
+    <rect x="0" y="0" width="352" height="6" rx="3" fill="#14b8a6"/>
+    <text x="18" y="34" class="hdr">assets/  — Animated Media</text>
+    <rect x="262" y="18" width="72" height="20" rx="10" fill="#042f2e"/>
+    <text x="298" y="32" text-anchor="middle" class="badge" fill="#5eead4">6 ASSETS</text>
+    <line x1="18" y1="46" x2="334" y2="46" stroke="#1e293b"/>
+    <text x="18" y="72" class="file">hero_banner.svg    pipeline.svg</text>
+    <text x="18" y="96" class="file">kpi_cards.svg      footer_wave.svg</text>
+    <text x="18" y="120" class="file">gradcam_transition.gif  <tspan fill="#5eead4">35 frames</tspan></text>
+    <text x="18" y="142" class="note">project_structure.svg — this architecture map</text>
+  </g>
+
+  <!-- Card 6: docs/ -->
+  <g transform="translate(802, 332)">
+    <rect width="352" height="156" rx="15" fill="url(#panelBg)" stroke="#eab308" stroke-opacity="0.65" stroke-width="1.6"/>
+    <rect x="0" y="0" width="352" height="6" rx="3" fill="#eab308"/>
+    <text x="18" y="34" class="hdr">docs/  — Reports &amp; Specs</text>
+    <rect x="266" y="18" width="68" height="20" rx="10" fill="#422006"/>
+    <text x="300" y="32" text-anchor="middle" class="badge" fill="#fde047">REPORTS</text>
+    <line x1="18" y1="46" x2="334" y2="46" stroke="#1e293b"/>
+    <text x="18" y="72" class="file">Plant_Disease_Detection_Report.pdf</text>
+    <text x="18" y="96" class="file">PROJECT_REPORT.md       <tspan fill="#fde047">Full analysis</tspan></text>
+    <text x="18" y="120" class="file">.gitignore              <tspan fill="#94a3b8">Excludes data/</tspan></text>
+    <text x="18" y="142" class="note">Styled PDF deliverable (8.0 MB) + timeline</text>
+  </g>
+
+  <!-- Footer legend -->
+  <text x="590" y="506" text-anchor="middle" class="sectionLbl">★ DEPLOYMENT CHAMPION MODEL  •  DATA/ EXCLUDED VIA .GITIGNORE  •  EXPAND FOLDERS BELOW FOR INTERACTIVE FILE LINKS</text>
+</svg>
